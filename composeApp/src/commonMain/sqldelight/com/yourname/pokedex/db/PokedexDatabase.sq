@@ -1,0 +1,23 @@
+CREATE TABLE FavoritePokemon (
+    id INTEGER NOT NULL PRIMARY KEY,
+    name TEXT NOT NULL,
+    timestamp INTEGER NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE INDEX favorite_pokemon_name ON FavoritePokemon(name);
+
+insertFavoritePokemon:
+INSERT INTO FavoritePokemon(id, name)
+VALUES (?, ?);
+
+selectAllFavoritePokemon:
+SELECT * FROM FavoritePokemon
+ORDER BY timestamp DESC;
+
+selectFavoritePokemonByName:
+SELECT * FROM FavoritePokemon
+WHERE name = ?;
+
+deleteFavoritePokemon:
+DELETE FROM FavoritePokemon
+WHERE name = ?;
